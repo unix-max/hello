@@ -1,41 +1,17 @@
 use std::thread;
-use std::sync::mpsc;
+use std::sync::{Mutex };
 use std::time::Duration;
 
 fn main() {
-	let (tx, rx) = mpsc::channel();
-	let tx1 = tx.clone();
-
-	thread::spawn(move || {
-		let vals = vec![
-			String::from("hi"),
-			String::from("from"),
-			String::from("the"),
-			String::from("thread"),
-		];
-		for val in vals {
-			tx1.send(val).unwrap();
-			thread::sleep(Duration::from_secs(1));
-		}
-	});
-
-	thread::spawn(move || {
-		let vals = vec![
-			String::from("Get"),
-			String::from("more"),
-			String::from("mfrom"),
-			String::from("the"),
-			String::from("thread 2"),
-		];
-		for val in vals {
-			tx.send(val).unwrap();
-			thread::sleep(Duration::from_secs(1));
-		}
-	});
-
-	for recived in rx {
-		println!("Recive {recived}");
+	let m = Mutex::new(0);
+	
+	{
+		let mut num = m.lock().unwrap();
+		*num +=10;
 	}
+	println!("Mutex = {m:?}");
+
+	let num = *m.lock().unwrap();
 	
-	
+	println!("m = {}", num);
 }
