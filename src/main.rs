@@ -1,23 +1,34 @@
-use std::thread;
-use std::sync::{Arc, Mutex };
+use trpl::{Either, Html};
+
+async fn page_title(url: &str) -> (&str, Option<String>) {
+	let response = trpl::get(url).await;
+	let response_text = response.text().await;
+	let title = Html::parse(&response_text)
+		.select_first("title")
+		.map(|title| title.inner_html());
+	(url, title)
+}
+
 
 fn main() {
-	let counter = Arc::new(Mutex::new(0));
-	let mut handles = vec![];
+	let args: Vec<String> = std::env::args().collect();
+	trpl::block_on(async {
+		let title_future_1 = page_title(&args[1]);
+		let title_future_2 = page_title(&args[2]);
 
-	for _ in 0..10 {
-		let counter = Arc::clone(&counter);
-		let handle = thread::spawn(move || {
-			let mut num = counter.lock().unwrap();
-			*num +=1;
-		});
-		handles.push(handle);
-	}
+		let (url, maybe_title) =
+			match trpl::select(title_future_1, title_future_2).await {
+				Either::Left(left) => left,
+				Either::Right(right) => right
+			};
+			println!("{url} returned first");
 
-	for handle in handles {
-		handle.join().unwrap();
-	}
+		match maybe_title {
+			Some(title) => println!("The title for {url} as {title}"),
+			None => println!("{url} had no title")
+			
+		} 
+	})
 	
-	println!("counter = {}", *counter.lock().unwrap());
 	
 }
