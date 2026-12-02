@@ -1,34 +1,21 @@
-use trpl::{Either, Html};
-
-async fn page_title(url: &str) -> (&str, Option<String>) {
-	let response = trpl::get(url).await;
-	let response_text = response.text().await;
-	let title = Html::parse(&response_text)
-		.select_first("title")
-		.map(|title| title.inner_html());
-	(url, title)
-}
-
+use std::time::Duration;
 
 fn main() {
-	let args: Vec<String> = std::env::args().collect();
 	trpl::block_on(async {
-		let title_future_1 = page_title(&args[1]);
-		let title_future_2 = page_title(&args[2]);
-
-		let (url, maybe_title) =
-			match trpl::select(title_future_1, title_future_2).await {
-				Either::Left(left) => left,
-				Either::Right(right) => right
-			};
-			println!("{url} returned first");
-
-		match maybe_title {
-			Some(title) => println!("The title for {url} as {title}"),
-			None => println!("{url} had no title")
-			
-		} 
-	})
-	
-	
+		let fut1 = async {
+			for i in 0..10 {
+				println!("hi number {i} from first task");
+				trpl::sleep(Duration::from_millis(500)).await;
+			}
+		};
+		//fut1.await;
+		let fut2 = async {
+			for i in 1..5 {
+			println!("hi number {i} from main task");
+			trpl::sleep(Duration::from_millis(500)).await;
+			}
+		};
+		//fut2.await;
+		trpl::join(fut1, fut2).await;
+	});
 }
