@@ -2,15 +2,14 @@ use std::{thread, time::Duration};
 
 fn main() {
 	trpl::block_on(async {
-		let one_ms = Duration::from_millis(1);
 		let a = async {
 			println!(" a started");
 			slow("a", 30);
-			trpl::sleep(one_ms).await;
+			trpl::yield_now().await;
 			slow("a", 20);
-			trpl::sleep(one_ms).await;
+			trpl::yield_now().await;
 			slow("a", 50);
-			trpl::sleep(one_ms).await;
+			trpl::yield_now().await;
 			slow("a", 550);
 			trpl::sleep(Duration::from_millis(50)).await;
 			println!("a stoped")
@@ -19,11 +18,11 @@ fn main() {
 	let b = async {
 			println!(" b started");
 			slow("b", 30);
-			trpl::sleep(one_ms).await;
+			trpl::yield_now().await;
 			slow("b", 20);
-			trpl::sleep(one_ms).await;
+			trpl::yield_now().await;
 			slow("b", 50);
-			trpl::sleep(one_ms).await;
+			trpl::yield_now().await;
 			slow("b", 650);
 			trpl::sleep(Duration::from_millis(50)).await;
 			println!("b stoped")
