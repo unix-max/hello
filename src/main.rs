@@ -1,30 +1,17 @@
-use std::{thread, time::Duration};
-
-use trpl::Either;
+use trpl::{ StreamExt};
 
 fn main() {
 	trpl::block_on(async {
-		let slow = async {
-			trpl::sleep(Duration::from_secs(5)).await;
-			"Finaly finished"
-		};
+		let values = vec![1,2,3,4,5,6,7,8,9,10];
+		let iter = values.iter().map(|n| n*2);
+		let mut stream = trpl::stream_from_iter(iter);
 
-		match timeout(slow, Duration::from_secs(2)).await {
-			Ok(message) => println!("Succeeded whit {message}"),
-			Err(duration) => {
-				println!("Failed after seconds {}", duration.as_secs());
-			}
+		while let Some(value) = stream.next().await {
+			println!("the walue was {value}");
+				
 		}
-
 	
 		
 	});
 }
 
-async fn timeout<F: Future>(future_to_try: F,	max_time: Duration) -> Result<F::Output, Duration> {
-		match trpl::select(future_to_try, trpl::sleep(max_time)).await {
-			Either::Left(output) => Ok(output),
-			Either::Right(_) => Err(max_time),
-				
-		}
-	}
