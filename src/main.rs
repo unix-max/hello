@@ -1,38 +1,30 @@
 use std::{thread, time::Duration};
 
+use trpl::Either;
+
 fn main() {
 	trpl::block_on(async {
-		let a = async {
-			println!(" a started");
-			slow("a", 30);
-			trpl::yield_now().await;
-			slow("a", 20);
-			trpl::yield_now().await;
-			slow("a", 50);
-			trpl::yield_now().await;
-			slow("a", 550);
-			trpl::sleep(Duration::from_millis(50)).await;
-			println!("a stoped")
+		let slow = async {
+			trpl::sleep(Duration::from_secs(5)).await;
+			"Finaly finished"
 		};
 
-	let b = async {
-			println!(" b started");
-			slow("b", 30);
-			trpl::yield_now().await;
-			slow("b", 20);
-			trpl::yield_now().await;
-			slow("b", 50);
-			trpl::yield_now().await;
-			slow("b", 650);
-			trpl::sleep(Duration::from_millis(50)).await;
-			println!("b stoped")
-		};
-	trpl::select(a, b).await;
+		match timeout(slow, Duration::from_secs(2)).await {
+			Ok(message) => println!("Succeeded whit {message}"),
+			Err(duration) => {
+				println!("Failed after seconds {}", duration.as_secs());
+			}
+		}
+
+	
 		
 	});
 }
 
-fn slow(name: &str, ms: u64) {
-	thread::sleep(Duration::from_millis(ms));
-	println!("'name' {name} run for {ms} ms");
-}
+async fn timeout<F: Future>(future_to_try: F,	max_time: Duration) -> Result<F::Output, Duration> {
+		match trpl::select(future_to_try, trpl::sleep(max_time)).await {
+			Either::Left(output) => Ok(output),
+			Either::Right(_) => Err(max_time),
+				
+		}
+	}
