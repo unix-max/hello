@@ -1,43 +1,32 @@
-use std::time::Duration;
+use std::{thread, time::Duration};
 
 fn main() {
 	trpl::block_on(async {
-		
-		let (tx, mut rx) = trpl::channel();
-		let tx1 = tx.clone();
-		let tx1_fut = async move {
-			let vals = vec![
-			String::from("Hi"),
-			String::from("from"),
-			String::from("the"),
-			String::from("future"),
-		];
-			for val in vals  {
-				tx1.send(val).unwrap();
-				trpl::sleep(Duration::from_millis(500)).await;
-			}
-		};
-	
-		let rx_fut = async {
-			while let Some(value) = rx.recv().await {
-				println!("recived {value}");
-			}
+		let a = async {
+			println!(" a started");
+			slow("a", 30);
+			slow("a", 20);
+			slow("a", 50);
+			slow("a", 550);
+			trpl::sleep(Duration::from_millis(50)).await;
+			println!("a stoped")
 		};
 
-		let tx_fut = async move {
-			let vals = vec![
-			String::from("More"),
-			String::from("message"),
-			String::from("for"),
-			String::from("you"),
-		];
-			for val in vals  {
-				tx.send(val).unwrap();
-				trpl::sleep(Duration::from_millis(1500)).await;
-			}
+	let b = async {
+			println!(" b started");
+			slow("b", 30);
+			slow("b", 20);
+			slow("b", 50);
+			slow("b", 650);
+			trpl::sleep(Duration::from_millis(50)).await;
+			println!("b stoped")
 		};
-
-		trpl::join!(tx1_fut, tx_fut, rx_fut);
+	trpl::select(a, b).await;
 		
 	});
+}
+
+fn slow(name: &str, ms: u64) {
+	thread::sleep(Duration::from_millis(ms));
+	println!("'name' {name} run for {ms} ms");
 }
