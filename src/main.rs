@@ -1,7 +1,9 @@
 
 fn main() {
-let vec = vec!["a", "b", "c"];
-for (index, val) in vec.iter().enumerate() {
-	println!("index {index} value {val}");
+	let location = (10, 20);
+	print_coordinates(&location);
 }
+
+fn print_coordinates(&(x, y): &(i32, i32)) {
+	println!("curent location ({x}, {y})");
 }
