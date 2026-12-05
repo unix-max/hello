@@ -1,19 +1,23 @@
-
+use std::thread;
+use std::sync::mpsc;
+use std::time::Duration;
 fn main() {
-	let favorite_color:Option<&str> = None;
-	let is_tuesday = false;
-	let age:Result<u8, _> = "34".parse();
-	if let Some(color) = favorite_color {
-		println!("Using uour avorite color {color} as background");
-	} else if is_tuesday {
-		println!("Tuesday is green day!");
-	} else if let Ok(age) = age {
-		if age > 30 {
-			println!("Using purple as background color");
-		} else {
-			println!("Using orange as background color");
+	let (tx, rx) = mpsc::channel();
+	thread::spawn(move || {
+		let vals = vec![
+			String::from("Get"),
+			String::from("more"),
+			String::from("mfrom"),
+			String::from("the"),
+			String::from("thread 2"),
+		];
+		for val in vals {
+			tx.send(val).unwrap();
+			thread::sleep(Duration::from_secs(1));
 		}
-	} else {
-		println!("Using blue as background color");
+	});
+
+	while let Ok(val) = rx.recv()  {
+		println!("sending {val}")
 	}
 }
