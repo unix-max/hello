@@ -1,14 +1,19 @@
 
 fn main() {
-	let a = Some(5);
-	let b = match a {
-		Some(x) => x,
-		None => 0
-	};
-	println!("this is {b}, {a:?}");
-
-	let (a, b, c) = (10, 20, 30);
-	println!("a={a}, b={b} c={c}");
-	let (d, _, ..) = (10, 20, 30);
-	println!("d={d},");
+	let favorite_color:Option<&str> = None;
+	let is_tuesday = false;
+	let age:Result<u8, _> = "34".parse();
+	if let Some(color) = favorite_color {
+		println!("Using uour avorite color {color} as background");
+	} else if is_tuesday {
+		println!("Tuesday is green day!");
+	} else if let Ok(age) = age {
+		if age > 30 {
+			println!("Using purple as background color");
+		} else {
+			println!("Using orange as background color");
+		}
+	} else {
+		println!("Using blue as background color");
+	}
 }
