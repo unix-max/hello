@@ -1,13 +1,14 @@
-use hello::{ Post };
-
 
 fn main() {
-	let mut post = Post::new();
-	post.add_text("I ata a salad for lunch today");
+	let a = Some(5);
+	let b = match a {
+		Some(x) => x,
+		None => 0
+	};
+	println!("this is {b}, {a:?}");
 
-	let post = post.request_review();
-	let post = post.approve();
-	assert_eq!("I ata a salad for lunch today", post.content());
-	println!("post {}", post.content());
-	
+	let (a, b, c) = (10, 20, 30);
+	println!("a={a}, b={b} c={c}");
+	let (d, _, ..) = (10, 20, 30);
+	println!("d={d},");
 }
