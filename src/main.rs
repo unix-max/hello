@@ -1,21 +1,41 @@
-use std::{thread, time::Duration};
+use hello::{ Draw, Screen, Button, TextField};
 
+struct SelectBox {
+	pub width: u32,
+	pub height: u32,
+	pub options: Vec<String>,
+}
+impl Draw for SelectBox {
+	fn draw(&self) {
+			println!("SelectBox draw width: {}", self.width);
+	}
+}
 
 fn main() {
-	let (tx, mut rx) = trpl::channel();
-	thread::spawn(move || {
-		for i in 1..11 {
-			tx.send(i).unwrap();
-			thread::sleep(Duration::from_secs(1));
-		}
-	});
+	let screen = Screen {
+		components: vec![
+			Box::new(SelectBox {
+				width: 35,
+				height: 15,
+				options: vec![
+					String::from("Yes"),
+					String::from("May be"),
+					String::from("No"),
+				]
+			}),
+			Box::new(Button {
+				width: 35,
+				height: 15,
+				label: String::from("asddsa"),
+			}),
+			Box::new(TextField {
+				width: 30,
+				height: 10,
+				text: String::from("your name"),
+			}),
+		//	Box::new(String::from("hi")), //Не реализует трейт Draw
+		]
+	};
 
-	trpl::block_on(async {
-		while let Some(message) = rx.recv().await {
-			println!("Message {message}");
-				
-		}
-		
-		
-	});
+	screen.run();
 }
