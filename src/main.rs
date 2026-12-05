@@ -1,41 +1,16 @@
-use hello::{ Draw, Screen, Button, TextField};
+use hello::{ Post };
 
-struct SelectBox {
-	pub width: u32,
-	pub height: u32,
-	pub options: Vec<String>,
-}
-impl Draw for SelectBox {
-	fn draw(&self) {
-			println!("SelectBox draw width: {}", self.width);
-	}
-}
 
 fn main() {
-	let screen = Screen {
-		components: vec![
-			Box::new(SelectBox {
-				width: 35,
-				height: 15,
-				options: vec![
-					String::from("Yes"),
-					String::from("May be"),
-					String::from("No"),
-				]
-			}),
-			Box::new(Button {
-				width: 35,
-				height: 15,
-				label: String::from("asddsa"),
-			}),
-			Box::new(TextField {
-				width: 30,
-				height: 10,
-				text: String::from("your name"),
-			}),
-		//	Box::new(String::from("hi")), //Не реализует трейт Draw
-		]
-	};
+	let mut post = Post::new();
 
-	screen.run();
+	post.add_text("I ata a salad for lunch today");
+	assert_eq!("", post.content());
+
+	post.request_review();
+	assert_eq!("", post.content());
+
+	post.approve();
+	assert_eq!("I ata a salad for lunch today", post.content());
+	println!("post {}", post.content());
 }
