@@ -1,30 +1,22 @@
 
 fn main() {
-	let x = 5;
-	match x {
-		1 => println!("one"),
-		2 => println!("two"),
-		_ => println!("other") 
-			
-	};
 
 	{
-		let x= Some(5);
-		let y = 10;
+		let x=6;
 
 		match x {
-			Some(50) => println!("x=50"),
-			Some(y) => println!("y = {y}"),
-			_ => println!("default case x= {x:?}")
+			1..=6 => println!("one to 6"),
+			_ => println!("Something else")
 				
 		}
-		println!("x = {x:?}, y={y}");
+		
 	}
 	{
-		let x=4;
+		let x='k';
 
 		match x {
-			2 | 4 => println!("two ore four"),
+			'a'..='j' => println!("early ASCII letter"),
+			'k'..='z' => println!("late ASCII latter"),
 			_ => println!("Something else")
 				
 		}
