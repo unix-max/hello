@@ -1,34 +1,23 @@
-enum Color {
-	Rgb(u8, u8, u8),
-	Hsv(i32, i32, i32),
-}
-enum Message {
-	Quit,
-	Move {x: i32, y: i32},
-	Write(String),
-	ChangeColor(Color),
-	Siat(i32)
+struct Point {
+	x: i32,
+	y: i32
 }
 fn main() {
-	let msg = Message::ChangeColor(Color::Rgb(0, 160, 2));
-	match &msg {
-		Message::Quit => println!("The quit variant has no data destructure"),
-		Message::Move { x, y } => println!("Move in to x derection {x} and y derection {y}"),
-		Message::Write(txt) => println!("This message {txt}"),
-		Message::ChangeColor(c) => {
-			match c {
-				Color::Rgb(r,g ,b ) => println!("Change color to red {r}, green {g}, blue {b}"),
-				Color::Hsv(h,s ,v ) => println!("Change color to h {h}, s {s}, v {v}")
-			}
-		}
-		_ => println!("Something else")
-			
-	}
-	match msg {
-		Message::ChangeColor(Color::Rgb(r, g,b )) => println!("Change color to red {r}, green {g}, blue {b}"),
-		Message::ChangeColor(Color::Hsv(h,s ,v )) => println!("Change color to h {h}, s {s}, v {v}"),
-			_ => println!("Something else")
-			
-	}
+	let (feet, inches, Point { x, y }) = (3,10, Point {x: 12, y: 15});
+	foo(10,12);
 	
+	let mut setting_value = Some(5);
+	let mut new_setting_value = Some(9);
+
+	match (setting_value, new_setting_value) {
+		(Some(_), Some(_)) => println!("Can`t overide existing custom value"),
+		_ => setting_value = new_setting_value
+			
+	}
+	let numbers = (1,2,3,4,5,6);
+	let (first, _, third, _, fifth, _) = numbers;
+	println!("Some nambers first: {first}, third: {third}, fifth: {fifth}");
+}
+fn foo(_:i32, y:i32) {
+	println!("This code uses only y paramets {y}");
 }
