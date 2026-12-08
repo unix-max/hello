@@ -1,11 +1,19 @@
-
+static HELLO_WORLD: &str = "Hello world";
+static mut COUNTER: u32 = 0;
 fn main() {
 	//unsafe { abs is safe
-		println!("absolut value of -3 from c {}", abs(-3));
+		println!("Global static value is {HELLO_WORLD}");
 	//}
 
+	unsafe {
+		add_to_counter(10);
+		//SAFATY This is only called from 1 tread in main
+		println!("COUNTER {}", *(&raw const COUNTER));
+	}
 }
 
-unsafe extern "C" {
-	safe fn abs(input: i32) -> i32;
+unsafe fn add_to_counter(inc: u32) {
+	unsafe {
+		COUNTER += inc;
+	}
 }
