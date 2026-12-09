@@ -1,21 +1,29 @@
-trait Animal {
-	fn baby_name() -> String;
-}
-struct Dog;
-impl Dog {
-	fn baby_name() -> String {
-		String::from("Spot")
+use std::fmt;
+
+trait OutlinePrint: fmt::Display {
+	fn outline_print(&self) {
+		let output = self.to_string();
+		let len = output.len();
+		println!("{}", "*".repeat(len + 4));
+		println!("*{}*", " ".repeat(len + 2));
+		println!("* {output} *");
+		println!("*{}*", " ".repeat(len + 2));
+		println!("{}", "*".repeat(len + 4));
 	}
+} 
+struct Point {
+	x: i32,
+	y: i32
 }
-impl Animal for Dog {
-	fn baby_name() -> String {
-			String::from("Puppy")
-	}
+impl OutlinePrint for Point {
 		
 }
-
+impl fmt::Display for Point {
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+			write!(f, "({}, {})", self.x, self.y)
+	}
+}
 fn main() {
-	println!("A baby dog is called a {}", Dog::baby_name());
-	//println!("A baby dog is called a {}", Animal::baby_name());
-	println!("A baby dog is called a {}", <Dog as Animal>::baby_name());
+	let p = Point {x: 12, y: 13};
+	p.outline_print();
 }
