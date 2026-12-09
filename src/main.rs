@@ -1,23 +1,27 @@
 use std::ops::Add;
 
 #[derive(Debug, Copy, Clone, PartialEq)]
-struct Point {
-	x: i32,
-	y: i32
+struct Millimeters(u32);
+struct Meters(u32);
+
+impl Add<Meters> for Millimeters {
+	type Output = Millimeters;
+	fn add(self, rhs: Meters) -> Self::Output {
+		Millimeters(self.0 + rhs.0 *1000 )
+	}
 }
-impl Add for Point {
-	type Output = Point;
+impl Add for Millimeters {
+	type Output = Millimeters;
 	fn add(self, rhs: Self) -> Self::Output {
-		Point {
-			x: self.x + rhs.x,
-			y: self.y + rhs.y
-		}
+		Millimeters(self.0 + rhs.0  )
 	}
 }
 
 fn main() {
-	assert_eq!(
-		Point {x: 0, y:2} + Point {x: 1, y: 3},
-		Point {x: 1, y: 5}
-	)
+	let me = Meters(1);
+	let mm = Millimeters(234);
+	let nm = mm + me;
+	let a = mm + mm;
+	println!("Summ {nm:?}");
+	println!("Summ {a:?}");
 }
