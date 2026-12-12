@@ -1,36 +1,37 @@
 use std::fmt::Debug;
-trait Info: Debug {
-	fn info(&self);
+fn add_one(x: i32) -> i32{
+	x + 1
+}
+type FnAddOne = fn(i32) -> i32;
+
+fn do_twice(f: FnAddOne, arg: i32 ) -> i32 {
+	f(arg) + f(arg)
 }
 #[derive(Debug)]
-struct User {
-	id: u32,
-	name: String,
-}
-impl Info for User {
-	fn info(&self) {
-			println!("User {} have id {}", self.name, self.id);
-	}
+enum Status {
+	Value(u32),
+	Stop
 }
 
 fn main() {
-	let user = "max";
-	mss(user);
-	let ar = [1,2,3,];
-	let slice: &[i32] = &ar;
-	mss(slice);
-	let chars = ['a','b'];
-	let ch: &[char] = &chars;
-	mss(ch);
+	let arg = 5;
+	let a = do_twice(add_one, arg);
+	println!("do_twice of add_one = {}", a);
 
-	let max = User {id: 1, name: String::from("Max")};
-	mss(&max); //max Sized
-
-	let max1: &dyn Info  = &max;
-	mss(max1); //max1 !Sized
-
-}
-
-fn mss<T: Debug + ?Sized>(val: &T) {
-	println!("{:?}", val)
+	{
+		let nums = vec![1, 2, 3, 4];
+		let list_of_string:  Vec<String> =
+			nums.iter().map(|x| x.to_string()).collect();
+			println!("{:?}", list_of_string);
+	}
+	{
+		let nums = vec![1, 2, 3, 4];
+		let list_of_string:  Vec<String> =
+			nums.iter().map(ToString::to_string).collect();
+			println!("{:?}", list_of_string);
+	}
+	{
+		let list_of_status: Vec<Status> = (0u32..20).map(Status::Value).collect();
+		println!("{:?}",list_of_status);
+	}
 }
