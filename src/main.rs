@@ -1,8 +1,11 @@
-type Kilomiters = i32;
-type Miters = i32;
+type Thrunk = Box<dyn Fn() + Sync + 'static>;
 fn main() {
-	let val:i32 = 5;
-	let km: Kilomiters = 12;
-	let m: Miters = 6;
-	println!("Summa = {}", val+ km + m); //real mistake
+	let f: Thrunk = Box::new(|| println!("hi!"));
+	let f1 = use_long_type(f);
+	
+	
 }
+fn use_long_type(f: Thrunk) -> Thrunk {
+	f();
+	f	
+	}
