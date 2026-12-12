@@ -3,9 +3,6 @@ name = "hello"
 version = "0.1.0"
 edition = "2024"
 
-[dependencies]
-trpl = "0.3.0"
-
 [profile.release]
 opt-level = "z"        # Оптимизация по размеру (можно попробовать "s" или "z", где "z" сильнее сжимает)
 lto = true             # Link-Time Optimization (оптимизация на этапе линковки)

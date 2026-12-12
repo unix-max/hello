@@ -1,13 +1,8 @@
-use std::fmt;
-
-struct Wrapper(Vec<String>);
-impl fmt::Display for Wrapper {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		write!(f, "[{}]", self.0.join(", "))
-	}
-		
-}
+type Kilomiters = i32;
+type Miters = i32;
 fn main() {
-	let w = Wrapper(vec![String::from("Hello"), String::from("world")]);
-	println!("w: {w}");
+	let val:i32 = 5;
+	let km: Kilomiters = 12;
+	let m: Miters = 6;
+	println!("Summa = {}", val+ km + m); //real mistake
 }
