@@ -11,5 +11,3 @@ panic = "abort"        # Убирает код раскрутки стека п�
 strip = true           # Удаляет отладочные символы и секции (доступно в новых версиях Rust)
 
 [dependencies]
-hello_macro =  { path = "../hello_macro" }
-hello_macro_derive = { path = "../hello_macro/hello_macro_derive" }
