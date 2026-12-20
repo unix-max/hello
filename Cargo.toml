@@ -9,3 +9,7 @@ lto = true             # Link-Time Optimization (оптимизация на э�
 codegen-units = 1      # Уменьшает число модулей генерации кода для лучшей оптимизации (но увеличивает время сборки)
 panic = "abort"        # Убирает код раскрутки стека при панике (panic unwinding)
 strip = true           # Удаляет отладочные символы и секции (доступно в новых версиях Rust)
+
+[dependencies]
+hello_macro =  { path = "../hello_macro" }
+hello_macro_derive = { path = "../hello_macro/hello_macro_derive" }
